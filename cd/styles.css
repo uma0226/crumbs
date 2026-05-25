@@ -1,0 +1,291 @@
+body { background: linear-gradient(115deg, #f6eacf 65%, #e7d7ca 100%); background-image: url('https://www.transparenttextures.com/patterns/old-paper.png'); font-family: 'Shadows Into Light', 'Indie Flower', cursive, sans-serif; margin: 0; min-height: 100vh; }
+
+/* Header and title */
+#main-title {
+  font-size: 2.3rem;
+  color: #ed64be;
+  margin-left: 2.5vw;
+  letter-spacing: 2px;
+  text-shadow:
+    0 0 0 #ffeef8,
+    0 0 14px #ff59d6,
+    0 0 40px #ffafe3,
+    0 2px 28px #ff7ecb;
+  font-family: 'Shadows Into Light', 'Indie Flower', cursive, sans-serif;
+}
+
+header {
+  width: 100vw;
+  padding: 34px 0 7px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+#add-entry-btn {
+  font-size: 1.07rem;
+  background: #fbeac2;
+  color: #a65a1a;
+  border: none;
+  border-radius: 22px;
+  padding: 8px 19px;
+  font-weight: bold;
+  box-shadow: 0 2px 12px #c1a3847c;
+  cursor: pointer;
+  transition: background 0.17s;
+  margin-right: 2.5vw;
+}
+#add-entry-btn:hover {
+  background: #f4e1a7;
+}
+main {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100vw;
+  min-height: 90vh;
+}
+#board-container {
+  position: relative;
+  width: 98vw;
+  min-height: 100vh;
+  max-width: 2200px;
+  overflow: auto;
+}
+#one-big-heart {
+  position: absolute;
+  left: 50%;
+  top: 210px; /* Move the heart higher on the board */
+  transform: translateX(-50%);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  width: 440px;
+  height: 360px;
+  display: block;
+}
+/* Polaroid Wall */
+#polaroid-wall {
+  position: relative;
+  width: 100%;
+  min-height: 84vh;
+  z-index: 3;
+}
+
+/* -- Polaroid Card: Bigger and Opaque -- */
+.polaroid {
+  position: absolute;
+  background: #fffafb;
+  background-image: url('https://www.transparenttextures.com/patterns/old-paper.png');
+  background-size: 85% 180%;
+  border-radius: 20px 20px 38px 38px;
+  border: 2.2px solid #efd9d1;
+  padding: 14px 14px 24px 14px;
+  width: 256px;
+  height: 320px;
+  box-shadow:
+    0 6px 22px #9a835066,
+    0 0 0 2.5px #e9dbc4,
+    0 8px 38px #c2b08148 inset;
+  font-family: 'Indie Flower', 'Shadows Into Light', cursive;
+  transition: box-shadow 0.16s, transform 0.18s, left 0.42s, top 0.42s;
+  overflow: visible;
+  filter: none;
+  opacity: 1;
+}
+
+.polaroid:hover {
+  transform: scale(1.045) rotate(-2deg);
+  box-shadow: 0 15px 42px #ac896a99, 0 0 0 2.5px #e9dbc4;
+  background: #fefaf7;
+  z-index: 12;
+}
+
+/* -- The pin: now always visible, above card -- */
+.pin {
+  width: 40px; height: 40px;
+  position: absolute; top: -37px; left: 50%; transform: translateX(-50%);
+  z-index: 15;
+  filter: drop-shadow(0 9px 7px #c8b9ad) drop-shadow(0 1px 0 #d49fad);
+  animation: wiggle 2.13s infinite ease-in-out;
+  opacity: 0.93;
+  cursor: pointer;
+  display: block;
+  background: none;
+  pointer-events: none;
+}
+@keyframes wiggle {
+  0%,100% { transform: translateX(-50%) rotate(-5deg);}
+  55% { transform: translateX(-50%) rotate(10deg);}
+}
+.polaroid-photo {
+  width: 210px; height: 175px;
+  display: block;
+  margin: 8px auto 0 auto;
+  border-radius: 11px;
+  object-fit: cover;
+  background: #f0ecd9;
+  box-shadow: 0 4px 13px #e9dac2;
+  border: 2px solid #e8e0d2;
+}
+
+.polaroid-info {
+  width: 92%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 15px auto 0 auto;
+  font-size: 1.11rem;
+  color: #91734c;
+  opacity: 0.83;
+}
+.polaroid-date {
+  font-size: 1.03em;
+  color: #ad9d6b;
+}
+.polaroid-text {
+  width: 97%; min-height: 30px; max-height: 44px;
+  margin: 8px auto 0 auto;
+  border: none;
+  background: none;
+  font-family: inherit;
+  color: #733e46;
+  text-align: center;
+  font-size: 1.08rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+/* -------- MODAL/Editor --------- */
+#modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(244, 235, 209, 0.91);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 99;
+}
+#modal-overlay.hidden { display: none; }
+.modal {
+  background: #f6e3cf;
+  border-radius: 18px;
+  box-shadow: 0 7px 54px #c7b29c80;
+  padding: 28px 17px 16px 17px;
+  max-width: 510px; width: 99%;
+  display: flex; flex-direction: column; align-items: center;
+  filter: none;
+}
+.modal-polaroid {
+  background: #fcf7eb;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px #ebd8ad, 0 0 0 2px #e9dac2;
+  padding: 20px 26px 19px 26px;
+  margin: 16px 0 0 0;
+  display: flex; flex-direction: column; align-items: center;
+  width: 395px;
+  max-width: 97vw;
+}
+#modal-photo {
+  width: 264px; height: 210px;
+  object-fit: cover; border-radius: 12px;
+  border: 2px solid #e3d2ad;
+  box-shadow: 0 2px 14px #f1e3c6;
+  margin-bottom: 13px;
+  background: #fffbe7;
+}
+#modal-sticker {
+  margin-top: 4px;
+  margin-bottom: 1px;
+  font-size: 2.4rem;
+  filter: drop-shadow(0 2px 3px #ecdfc0);
+}
+#modal-date {
+  margin: 9px 0 17px 0;
+  color: #a09178;
+  text-align: center;
+  font-size: 1.21em;
+}
+
+/* -- Bigger text box for reading/editing -- */
+#modal-text {
+  border: 1.5px solid #f8dadc;
+  background: #fff7fc;
+  outline: none;
+  width: 99%; min-height: 160px; max-height: 280px;
+  font-family: inherit; font-size: 1.2rem;
+  margin-top: 13px;
+  color: #7b5646;
+  text-align: left;
+  border-radius: 11px;
+  padding: 20px;
+  resize: vertical;
+  line-height: 1.68;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  box-shadow: 0 3px 9px #ecd9df46;
+}
+.voice-block {
+  margin-bottom: 10px;
+  margin-top: 7px;
+  text-align: center;
+}
+.voice-block button {
+  font-size: 1em;
+  background: #f8b2d3;
+  color: #8c3265;
+  border: none;
+  border-radius: 7px;
+  padding: 7px 17px;
+  margin-right: 7px;
+  margin-bottom: 2px;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.voice-block button[disabled] {
+  opacity: 0.55;
+  cursor: default;
+}
+.voice-block button:hover:not([disabled]) {
+  background: #ffdbfc;
+}
+#voice-player {
+  margin-top: 9px;
+}
+#stickers-bar {
+  margin-top: 11px;
+  display: flex; gap: 12px; justify-content: center;
+}
+.sticker-btn {
+  background: none; border: none;
+  padding: 0; cursor: pointer;
+  opacity: 0.83;
+  transition: transform 0.12s;
+  font-size: 1.8rem;
+}
+.sticker-btn.selected { opacity:1; transform: scale(1.18); }
+.modal-actions {
+  display: flex; gap: 1.3rem; justify-content: center; width: 100%;
+  margin-top: 14px;
+}
+.save-btn, .delete-btn, #close-btn {
+  font-family: inherit; font-size: 1.07rem;
+  background: #f3e2c1; color: #a95a2a;
+  border: none; border-radius: 9px;
+  padding: 10px 19px; margin:2px 0;
+  cursor: pointer;
+  box-shadow: 0 2px 9px #efe3b700;
+  transition: background 0.13s;
+}
+.delete-btn { background: #ffe5e5; color: #c32d4c; }
+.save-btn:hover, .delete-btn:hover, #close-btn:hover { background: #ffeedc;color: #8a3f18;}
+.delete-btn.hidden { display: none; }
+
+@media (max-width: 1100px) {
+  #board-container { width:99vw; min-width:99vw; }
+  .modal-polaroid { width:96vw; max-width:99vw;}
+}
+@media (max-width: 600px) {
+  .modal-polaroid { width:99vw; min-width:99vw; padding: 13px 7px 16px 7px; }
+  #modal-photo { width:98vw; max-width:100vw; }
+}

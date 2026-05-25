@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>madhu's crumbs · Polaroid Diary</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&family=Indie+Flower&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1 id="main-title">madhu's crumbs</h1>
+    <button id="add-entry-btn">+ New Memory</button>
+  </header>
+  <main>
+    <div id="board-container">
+      <div id="one-big-heart">
+        <svg viewBox="0 0 58 50" width="600" height="450" fill="#c82c38" style="display:block;">
+          <path d="M41,4c-5.5,0-8.9,4.4-12,8.4C25.9,8.4,22.6,4,17,4C8.6,4,2,12,2,20.3
+            c0,14.7,17.6,21.6,26.2,25.2c8.6-3.6,26.2-10.5,26.2-25.2C56,12,49.4,4,41,4z"/>
+        </svg>
+      </div>
+      <div id="polaroid-wall"></div>
+    </div>
+  </main>
+  <div id="modal-overlay" class="hidden">
+    <div class="modal">
+      <form id="entry-form">
+        <label>
+          Photo:
+          <input type="file" id="photo-input" accept="image/*">
+        </label>
+        <div class="modal-polaroid">
+          <img id="modal-photo" src="" alt="polaroid preview" />
+          <div id="modal-sticker" class="sticker"></div>
+          <div id="modal-date" class="modal-date"></div>
+          <div class="voice-block">
+            <button id="start-record" type="button">🎤 Record</button>
+            <button id="stop-record" type="button" disabled>Stop</button>
+            <audio id="voice-player" controls style="display:none; margin-top:10px;"></audio>
+            <p id="voice-status" style="margin-top:4px;font-size:0.96em;opacity:0.7"></p>
+          </div>
+          <textarea id="modal-text" placeholder="What happened today?"></textarea>
+          <div id="stickers-bar"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="save-btn">Save</button>
+          <button type="button" id="delete-btn" class="delete-btn hidden">Delete</button>
+          <button type="button" id="close-btn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
